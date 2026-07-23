@@ -49,7 +49,7 @@ describe('node:sqlite Android fallback', () => {
   itWithSqlite('opens a file-backed database with WAL and file metadata', () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'Hydra-node-sqlite-'));
     tempDirs.push(dir);
-    const dbPath = path.join(dir, 'freeapi.db');
+    const dbPath = path.join(dir, 'hydra.db');
 
     db = connectDb(dbPath, { factory: nodeSqliteFactory });
     db.exec('CREATE TABLE sample (id INTEGER PRIMARY KEY, value TEXT NOT NULL)');
@@ -87,3 +87,4 @@ describe('node:sqlite Android fallback', () => {
     expect(rows.map((row) => row.value)).toEqual(['outer', 'inner']);
   });
 });
+

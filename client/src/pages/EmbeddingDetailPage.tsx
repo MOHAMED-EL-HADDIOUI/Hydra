@@ -7,6 +7,7 @@ import { CopyButton } from '@/components/copy-button'
 import { PageHeader } from '@/components/page-header'
 import { ModelsTabs } from '@/components/models-tabs'
 import { apiBaseUrl, ApiUsageBlock } from '@/components/api-usage'
+import { badgeColors } from '@/lib/colors'
 
 interface ProviderEntry {
   id: number
@@ -86,7 +87,7 @@ export default function EmbeddingDetailPage() {
                     <span className="w-28 shrink-0 text-muted-foreground">{p.platform}</span>
                     <code className="min-w-0 flex-1 truncate font-mono text-[11px]">{p.modelId}</code>
                     {p.keyCount === 0 && (
-                      <span className="text-[10px] rounded-full px-1.5 py-0.5 bg-amber-600/15 text-amber-700 dark:bg-amber-400/15 dark:text-amber-400">{t('models.noKey')}</span>
+                      <span className={`text-[10px] rounded-full border px-1.5 py-0.5 ${badgeColors.warning}`}>{t('models.noKey')}</span>
                     )}
                     <CopyButton text={p.modelId} label={t('models.copyModelName')} />
                   </div>

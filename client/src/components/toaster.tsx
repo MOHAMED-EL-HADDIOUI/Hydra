@@ -2,6 +2,7 @@ import { useEffect, useSyncExternalStore } from 'react'
 import { CircleAlert, CircleCheck, Info, X } from 'lucide-react'
 import { dismissToast, getToasts, subscribeToasts, type ToastItem } from '@/lib/toast'
 import { useI18n } from '@/i18n'
+import { iconColors } from '@/lib/colors'
 
 // Bottom-right toast stack. FloatingBar owns bottom-center, so the two never
 // collide. Errors are assertive for screen readers; the rest are polite.
@@ -24,9 +25,9 @@ const ICONS = {
 } as const
 
 const ICON_CLASS = {
-  success: 'text-emerald-600 dark:text-emerald-400',
-  error: 'text-destructive',
-  info: 'text-muted-foreground',
+  success: iconColors.success,
+  error: iconColors.error,
+  info: iconColors.muted,
 } as const
 
 function Toast({ toast }: { toast: ToastItem }) {

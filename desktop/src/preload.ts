@@ -6,10 +6,10 @@
 import { contextBridge, ipcRenderer } from 'electron';
 
 const TOKEN_KEY = 'Hydra_dashboard_token';
-const arg = process.argv.find((a) => a.startsWith('--freeapi-token='));
+const arg = process.argv.find((a) => a.startsWith('--hydra-token='));
 if (arg) {
   try {
-    window.localStorage.setItem(TOKEN_KEY, arg.slice('--freeapi-token='.length));
+    window.localStorage.setItem(TOKEN_KEY, arg.slice('--hydra-token='.length));
   } catch {
     // localStorage unavailable — the dashboard will show its login screen.
   }
@@ -42,7 +42,7 @@ try {
 // into localStorage.
 function reportTheme() {
   ipcRenderer.send(
-    'freeapi:theme-changed',
+    'hydra:theme-changed',
     document.documentElement.classList.contains('dark') ? 'dark' : 'light',
   );
 }
@@ -53,7 +53,7 @@ function reportTheme() {
 // localStorage from this preload world.
 function reportLocale() {
   const lang = document.documentElement.lang;
-  if (lang) ipcRenderer.send('freeapi:locale-changed', lang);
+  if (lang) ipcRenderer.send('hydra:locale-changed', lang);
 }
 window.addEventListener('DOMContentLoaded', () => {
   applyDesktopClass();
@@ -67,3 +67,4 @@ window.addEventListener('DOMContentLoaded', () => {
     attributeFilter: ['class', 'lang'],
   });
 });
+

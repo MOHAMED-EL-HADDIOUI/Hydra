@@ -9,6 +9,7 @@ import { PageHeader } from '@/components/page-header'
 import { Markdown } from '@/components/markdown'
 import { CopyButton } from '@/components/copy-button'
 import { useI18n } from '@/i18n'
+import { statusColors, iconColors } from '@/lib/colors'
 
 interface FallbackEntry {
   modelDbId: number
@@ -92,7 +93,7 @@ function FusionTrace({ panel, judge, streaming, answerStarted }: {
             <div key={i} className="space-y-0.5">
               <span className="font-mono font-medium">{fusionRouteLabel(p)}</span>
               {p.status === 'failed'
-                ? <span className="ml-1.5 text-amber-600 dark:text-amber-400">{t('playground.fusionFailed')}{p.error ? `: ${p.error}` : ''}</span>
+                ? <span className={`ml-1.5 ${statusColors.warning.text}`}>{t('playground.fusionFailed')}{p.error ? `: ${p.error}` : ''}</span>
                 : p.content
                   ? <div className="whitespace-pre-wrap opacity-80">{p.content}</div>
                   : <span className="ml-1.5 opacity-60">…</span>}
@@ -383,8 +384,8 @@ export default function PlaygroundPage() {
           {messages.length === 0 ? (
             <div className="flex items-center justify-center h-full text-center">
               <div className="space-y-3 max-w-sm">
-                <div className="mx-auto size-10 rounded-2xl bg-primary/10 flex items-center justify-center">
-                  <MessageSquare className="size-5 text-primary" />
+                <div className={`mx-auto size-10 rounded-2xl ${statusColors.info.bg} flex items-center justify-center`}>
+                  <MessageSquare className={`size-5 ${iconColors.info}`} />
                 </div>
                 <p className="text-base font-medium">{t('playground.emptyTitle')}</p>
                 <p className="text-sm text-muted-foreground leading-relaxed">
@@ -409,7 +410,7 @@ export default function PlaygroundPage() {
                             msg.role === 'user'
                               ? 'bg-primary text-primary-foreground'
                               : msg.isError
-                                ? 'border border-destructive/25 bg-destructive/10 text-destructive'
+                                ? `border ${statusColors.error.border} ${statusColors.error.bg} ${statusColors.error.text}`
                                 : 'bg-muted'
                           }`}
                         >
@@ -481,9 +482,9 @@ export default function PlaygroundPage() {
                 <div className="flex justify-start">
                   <div className="bg-muted rounded-2xl px-4 py-3.5">
                     <div className="flex gap-1.5">
-                      <span className="size-1.5 rounded-full bg-primary/60 animate-bounce" style={{ animationDelay: '0ms' }} />
-                      <span className="size-1.5 rounded-full bg-primary/60 animate-bounce" style={{ animationDelay: '150ms' }} />
-                      <span className="size-1.5 rounded-full bg-primary/60 animate-bounce" style={{ animationDelay: '300ms' }} />
+                      <span className={`size-1.5 rounded-full ${iconColors.primary} opacity-60 animate-bounce`} style={{ animationDelay: '0ms' }} />
+                      <span className={`size-1.5 rounded-full ${iconColors.primary} opacity-60 animate-bounce`} style={{ animationDelay: '150ms' }} />
+                      <span className={`size-1.5 rounded-full ${iconColors.primary} opacity-60 animate-bounce`} style={{ animationDelay: '300ms' }} />
                     </div>
                   </div>
                 </div>

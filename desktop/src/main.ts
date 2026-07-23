@@ -72,7 +72,7 @@ if (!app.requestSingleInstanceLock()) {
   });
 
   // ── popover IPC ──────────────────────────────────────────────────────────
-  ipcMain.handle('freeapi:snapshot', () => {
+  ipcMain.handle('hydra:snapshot', () => {
     const s = todayStats();
     return {
       port: resolvedPort,
@@ -90,7 +90,7 @@ if (!app.requestSingleInstanceLock()) {
       strings: nativeStrings(locale),
     };
   });
-  ipcMain.on('freeapi:theme-changed', async (_e, next: 'dark' | 'light') => {
+  ipcMain.on('hydra:theme-changed', async (_e, next: 'dark' | 'light') => {
     if (next !== 'dark' && next !== 'light') return;
     if (next === theme) return;
     theme = next;
@@ -98,9 +98,9 @@ if (!app.requestSingleInstanceLock()) {
     // Flips the vibrancy materials (popover glass + dashboard backdrop).
     nativeTheme.themeSource = theme;
     const { getPopoverWindow } = await import('./popover.js');
-    getPopoverWindow()?.webContents.send('freeapi:refresh');
+    getPopoverWindow()?.webContents.send('hydra:refresh');
   });
-  ipcMain.on('freeapi:locale-changed', async (_e, raw: string) => {
+  ipcMain.on('hydra:locale-changed', async (_e, raw: string) => {
     const next = normalizeLocale(raw);
     if (next === locale) return;
     locale = next;
@@ -108,13 +108,13 @@ if (!app.requestSingleInstanceLock()) {
     refreshTrayLocale(locale);
     // Re-label the popover if it's open (snapshot now carries the new strings).
     const { getPopoverWindow } = await import('./popover.js');
-    getPopoverWindow()?.webContents.send('freeapi:refresh');
+    getPopoverWindow()?.webContents.send('hydra:refresh');
   });
-  ipcMain.handle('freeapi:open-dashboard', () => openDashboard(resolvedPort, sessionToken));
-  ipcMain.handle('freeapi:copy-base-url', () => clipboard.writeText(`http://127.0.0.1:${resolvedPort}/v1`));
-  ipcMain.handle('freeapi:copy-api-key', () => clipboard.writeText(getUnifiedApiKey()));
-  ipcMain.handle('freeapi:set-login-item', (_e, open: boolean) => app.setLoginItemSettings({ openAtLogin: open }));
-  ipcMain.handle('freeapi:quit', () => app.quit());
+  ipcMain.handle('hydra:open-dashboard', () => openDashboard(resolvedPort, sessionToken));
+  ipcMain.handle('hydra:copy-base-url', () => clipboard.writeText(`http://127.0.0.1:${resolvedPort}/v1`));
+  ipcMain.handle('hydra:copy-api-key', () => clipboard.writeText(getUnifiedApiKey()));
+  ipcMain.handle('hydra:set-login-item', (_e, open: boolean) => app.setLoginItemSettings({ openAtLogin: open }));
+  ipcMain.handle('hydra:quit', () => app.quit());
 
   // Flip the LAN-access flag and relaunch so the server rebinds (127.0.0.1 ↔
   // 0.0.0.0). Enabling shows a one-time warning: the API becomes reachable by
@@ -148,7 +148,7 @@ if (!app.requestSingleInstanceLock()) {
     if (process.platform === 'darwin') app.dock?.hide();
 
     const cfg = loadConfig();
-    const dbPath = path.join(app.getPath('userData'), 'freeapi.db');
+    const dbPath = path.join(app.getPath('userData'), 'hydra.db');
     // Packaged: client/dist ships in extraResources (Resources/client-dist).
     // Dev: use this repo's own client/dist (desktop/ lives in the monorepo;
     // HYDRA_REPO can still point at a different checkout if ever needed).
@@ -190,7 +190,7 @@ if (!app.requestSingleInstanceLock()) {
         if (process.env.HYDRA_SHOT === 'hold') {
           const pop = getPopoverWindow();
           pop?.removeAllListeners('blur'); // stay open unfocused
-          if (pop) fs.writeFileSync('/tmp/freeapi-popover-bounds.json', JSON.stringify(pop.getBounds()));
+          if (pop) fs.writeFileSync('/tmp/hydra-popover-bounds.json', JSON.stringify(pop.getBounds()));
           // HYDRA_THEME forces a theme for captures — skip the dashboard
           // then, or its theme report would immediately override the override.
           if (!process.env.HYDRA_THEME) {
@@ -201,18 +201,18 @@ if (!app.requestSingleInstanceLock()) {
               dashWin.show();
               dashWin.focus();
               dashWin.moveTop();
-              fs.writeFileSync('/tmp/freeapi-dashboard-bounds.json', JSON.stringify(dashWin.getBounds()));
+              fs.writeFileSync('/tmp/hydra-dashboard-bounds.json', JSON.stringify(dashWin.getBounds()));
             }
           }
           return;
         }
         await sleep(1500);
         const pop = await getPopoverWindow()?.webContents.capturePage();
-        if (pop) fs.writeFileSync('/tmp/freeapi-popover.png', pop.toPNG());
+        if (pop) fs.writeFileSync('/tmp/hydra-popover.png', pop.toPNG());
         openDashboard(port, sessionToken);
         await sleep(3000);
         const dash = await getDashboardWindow()?.webContents.capturePage();
-        if (dash) fs.writeFileSync('/tmp/freeapi-dashboard.png', dash.toPNG());
+        if (dash) fs.writeFileSync('/tmp/hydra-dashboard.png', dash.toPNG());
         app.quit();
       }
     } catch (err: any) {
@@ -224,3 +224,4 @@ if (!app.requestSingleInstanceLock()) {
     }
   });
 }
+

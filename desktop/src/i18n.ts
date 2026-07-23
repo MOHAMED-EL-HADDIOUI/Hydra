@@ -2,7 +2,7 @@
 // Control-Center popover. These live outside the React dashboard (the menu is
 // built in the main process; the popover is a file:// page), so they can't read
 // the dashboard's i18n. The active locale is mirrored from the dashboard via the
-// `freeapi:locale-changed` IPC (preload watches <html lang>) and persisted in
+// `hydra:locale-changed` IPC (preload watches <html lang>) and persisted in
 // config, exactly like the theme. Keep these keys in sync with the six locales
 // shipped by the client (client/src/i18n/locales).
 
@@ -158,3 +158,4 @@ export function dt(locale: NativeLocale, key: string, vars?: Record<string, stri
 export function nativeStrings(locale: NativeLocale): Strings {
   return { ...STRINGS.en, ...STRINGS[locale] };
 }
+

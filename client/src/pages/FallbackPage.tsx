@@ -42,6 +42,7 @@ import { FloatingBar } from '@/components/floating-bar'
 import { ModelsTabs } from '@/components/models-tabs'
 import { Tooltip } from '@/components/tooltip'
 import { PenaltyInspector } from '@/components/penalty-inspector'
+import { badgeColors, interactive } from '@/lib/colors'
 
 // `tKey` is the i18n suffix under `strategies.*` (label) and `strategies.*Blurb`.
 // It differs from the routing `key` for Manual, whose strategy id is 'priority'.
@@ -257,8 +258,8 @@ export default function FallbackPage() {
                   onClick={() => strategyMutation.mutate({ strategy: s.key })}
                   className={`px-3 py-1.5 text-xs rounded-lg transition-colors ${
                     s.key === strategy
-                      ? 'bg-foreground text-background font-medium'
-                      : 'text-muted-foreground hover:text-foreground hover:bg-muted'
+                      ? 'bg-primary text-primary-foreground font-medium'
+                      : `text-muted-foreground ${interactive.hover} hover:text-foreground`
                   }`}
                 >
                   {t(`strategies.${s.tKey}`)}
@@ -322,14 +323,14 @@ export default function FallbackPage() {
                 <button
                   onClick={() => setFilterVision(v => !v)}
                   aria-pressed={filterVision}
-                  className={`px-3 py-1.5 text-xs rounded-lg border transition-colors ${filterVision ? 'bg-foreground text-background border-foreground font-medium' : 'text-muted-foreground hover:text-foreground hover:bg-muted'}`}
+                  className={`px-3 py-1.5 text-xs rounded-lg border transition-colors ${filterVision ? `${badgeColors.info} font-medium` : `text-muted-foreground ${interactive.hover} hover:text-foreground`}`}
                 >
                   {t('models.vision')}
                 </button>
                 <button
                   onClick={() => setFilterTools(v => !v)}
                   aria-pressed={filterTools}
-                  className={`px-3 py-1.5 text-xs rounded-lg border transition-colors ${filterTools ? 'bg-foreground text-background border-foreground font-medium' : 'text-muted-foreground hover:text-foreground hover:bg-muted'}`}
+                  className={`px-3 py-1.5 text-xs rounded-lg border transition-colors ${filterTools ? `${badgeColors.info} font-medium` : `text-muted-foreground ${interactive.hover} hover:text-foreground`}`}
                 >
                   {t('models.tools')}
                 </button>
@@ -338,7 +339,7 @@ export default function FallbackPage() {
                     <button
                       key={b.key}
                       onClick={() => setMinContext(b.key)}
-                      className={`px-2.5 py-1 text-xs rounded-lg transition-colors tabular-nums ${minContext === b.key ? 'bg-foreground text-background font-medium' : 'text-muted-foreground hover:text-foreground hover:bg-muted'}`}
+                      className={`px-2.5 py-1 text-xs rounded-lg transition-colors tabular-nums ${minContext === b.key ? 'bg-primary text-primary-foreground font-medium' : `text-muted-foreground ${interactive.hover} hover:text-foreground`}`}
                     >
                       {b.tKey ? t(`models.${b.tKey}`) : b.label}
                     </button>

@@ -254,7 +254,7 @@
 
   let loginOn = false;
   async function refresh() {
-    const s = await window.freeapi.snapshot();
+    const s = await window.hydra.snapshot();
     S = s.strings || {};
     document.body.classList.toggle('light', s.theme === 'light');
     // Localize the static labels.
@@ -286,18 +286,19 @@
     setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 1100);
   }
 
-  $('open').addEventListener('click', () => window.freeapi.openDashboard());
-  $('copyurl').addEventListener('click', (e) => { window.freeapi.copyBaseUrl(); flash(e.target, S.copied || 'Copied ✓'); });
-  $('copykey').addEventListener('click', (e) => { window.freeapi.copyApiKey(); flash(e.target, S.copied || 'Copied ✓'); });
-  $('quit').addEventListener('click', () => window.freeapi.quit());
+  $('open').addEventListener('click', () => window.hydra.openDashboard());
+  $('copyurl').addEventListener('click', (e) => { window.hydra.copyBaseUrl(); flash(e.target, S.copied || 'Copied ✓'); });
+  $('copykey').addEventListener('click', (e) => { window.hydra.copyApiKey(); flash(e.target, S.copied || 'Copied ✓'); });
+  $('quit').addEventListener('click', () => window.hydra.quit());
   $('login').addEventListener('click', () => {
     loginOn = !loginOn;
     $('login').classList.toggle('on', loginOn);
-    window.freeapi.setLoginItem(loginOn);
+    window.hydra.setLoginItem(loginOn);
   });
 
-  window.freeapi.onRefresh(refresh);
+  window.hydra.onRefresh(refresh);
   refresh();
 </script>
 </body>
 </html>
+

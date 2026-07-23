@@ -9,7 +9,6 @@ import { Dialog, DialogPopup, DialogDescription, DialogTitle } from '@/component
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Skeleton } from '@/components/ui/skeleton'
 import {
   DropdownMenu,
@@ -57,7 +56,7 @@ function NewAgentDialog({
       method: 'POST',
       body: JSON.stringify(data),
     }),
-    onSuccess: (agent) => {
+    onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['agents'] })
       toast.success(t('agents.created'))
       onOpenChange(false)
@@ -218,10 +217,11 @@ export default function AgentsPage() {
                     </div>
                   </div>
                   <DropdownMenu>
-                    <DropdownMenuTrigger asChild onClick={(e) => e.stopPropagation()}>
-                      <Button variant="ghost" size="icon" className="size-8 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <MoreVertical className="size-4" />
-                      </Button>
+                    <DropdownMenuTrigger
+                      className="size-8 inline-flex items-center justify-center rounded-lg hover:bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <MoreVertical className="size-4" />
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end" className="rounded-xl">
                       <DropdownMenuItem

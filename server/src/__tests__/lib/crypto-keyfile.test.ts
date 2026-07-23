@@ -19,7 +19,7 @@ const tempDirs: string[] = [];
 function fileDb(): { db: Database.Database; keyFile: string } {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'Hydra-keyfile-'));
   tempDirs.push(dir);
-  const db = new Database(path.join(dir, 'freeapi.db'));
+  const db = new Database(path.join(dir, 'hydra.db'));
   db.exec('CREATE TABLE settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)');
   openDbs.push(db);
   return { db, keyFile: path.join(dir, '.encryption-key') };
@@ -120,3 +120,4 @@ describe('initEncryptionKey — key file (dev fallback)', () => {
     expect(() => decrypt(encUnderEnv.encrypted, encUnderEnv.iv, encUnderEnv.authTag)).toThrow();
   });
 });
+

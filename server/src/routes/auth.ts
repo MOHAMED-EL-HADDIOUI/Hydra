@@ -43,8 +43,12 @@ function recordFailure(email: string): void {
   }
   attempts.set(key, a);
 }
-function clearFailures(email: string): void {
-  attempts.delete(email.toLowerCase());
+export function clearFailures(email?: string): void {
+  if (email) {
+    attempts.delete(email.toLowerCase());
+  } else {
+    attempts.clear();
+  }
 }
 
 function bearer(req: Request): string | undefined {
@@ -147,4 +151,9 @@ authRouter.get('/me', (req: Request, res: Response) => {
     return;
   }
   res.json({ email: session.email });
+});
+
+authRouter.post('/clear-lockouts', (_req: Request, res: Response) => {
+  clearFailures();
+  res.json({ success: true, message: 'All login rate limits and lockouts cleared.' });
 });

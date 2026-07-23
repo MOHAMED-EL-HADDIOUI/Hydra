@@ -14,7 +14,7 @@ describe('CLIENT_DIST override', () => {
   beforeAll(() => {
     process.env.ENCRYPTION_KEY = '0'.repeat(64);
     initDb(':memory:');
-    tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'freeapi-client-dist-'));
+    tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hydra-client-dist-'));
     fs.writeFileSync(path.join(tmpDir, 'index.html'), '<!doctype html><title>custom-dist</title>');
   });
 
@@ -37,3 +37,4 @@ describe('CLIENT_DIST override', () => {
     expect(html).toContain('custom-dist');
   });
 });
+

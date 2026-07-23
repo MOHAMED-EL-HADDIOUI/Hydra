@@ -24,6 +24,7 @@ import { PageHeader } from '@/components/page-header'
 import { FloatingBar } from '@/components/floating-bar'
 import { ModelsTabs } from '@/components/models-tabs'
 import { useI18n } from '@/i18n'
+import { badgeColors } from '@/lib/colors'
 
 interface ProviderEntry {
   id: number
@@ -103,7 +104,7 @@ function SortableProviderRow({
           <span className="text-sm font-medium">{p.platform}</span>
           <span className="truncate font-mono text-[11px] text-muted-foreground">{p.modelId}</span>
           {p.keyCount === 0 && (
-            <span className="text-[10px] rounded-full px-1.5 py-0.5 bg-amber-600/15 text-amber-700 dark:bg-amber-400/15 dark:text-amber-400">
+            <span className={`text-[10px] rounded-full border px-1.5 py-0.5 ${badgeColors.warning}`}>
               {t('models.noKey')}
             </span>
           )}

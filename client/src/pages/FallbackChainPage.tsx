@@ -9,6 +9,7 @@ import { ModelsTabs } from '@/components/models-tabs'
 import { TableSkeleton } from '@/components/ui/skeleton'
 import { EmptyState } from '@/components/empty-state'
 import { Boxes } from 'lucide-react'
+import { badgeColors, statusColors, iconColors } from '@/lib/colors'
 
 interface ChainNode {
   entry: FallbackEntry
@@ -30,7 +31,7 @@ function StrategyBadge({ strategy }: { strategy: string }) {
     custom: 'Custom',
   }
   return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">
+    <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium border ${badgeColors.primary}`}>
       <Zap className="size-3" />
       {labels[strategy] ?? strategy}
     </span>
@@ -57,7 +58,7 @@ function NodeCard({ node, rank, isLast }: { node: ChainNode; rank: number; isLas
         className={`relative w-full max-w-sm rounded-2xl border-2 transition-all ${
           entry.enabled
             ? isPenalized
-              ? 'border-amber-400/60 bg-amber-50/50 dark:bg-amber-950/20'
+              ? `${statusColors.warning.border} ${statusColors.warning.bg}`
               : 'border-foreground/10 bg-card hover:border-foreground/25'
             : 'border-dashed border-muted-foreground/30 bg-muted/30 opacity-50'
         }`}
@@ -102,17 +103,17 @@ function NodeCard({ node, rank, isLast }: { node: ChainNode; rank: number; isLas
           {/* Meta row */}
           <div className="mt-3 flex flex-wrap gap-1.5">
             {entry.supportsVision && (
-              <span className="rounded-full bg-cyan-600/10 px-1.5 py-0.5 text-[10px] text-cyan-700 dark:text-cyan-400">
+              <span className={`rounded-full border px-1.5 py-0.5 text-[10px] ${badgeColors.info}`}>
                 Vision
               </span>
             )}
             {entry.supportsTools && (
-              <span className="rounded-full bg-violet-600/10 px-1.5 py-0.5 text-[10px] text-violet-700 dark:text-violet-400">
+              <span className={`rounded-full border px-1.5 py-0.5 text-[10px] ${badgeColors.primary}`}>
                 Tools
               </span>
             )}
             {entry.monthlyTokenBudget && entry.monthlyTokenBudget !== '0' && (
-              <span className="rounded-full bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground">
+              <span className={`rounded-full border px-1.5 py-0.5 text-[10px] ${badgeColors.neutral}`}>
                 {entry.monthlyTokenBudget}
               </span>
             )}
@@ -120,8 +121,8 @@ function NodeCard({ node, rank, isLast }: { node: ChainNode; rank: number; isLas
 
           {/* Penalty warning */}
           {isPenalized && penaltyReason && (
-            <div className="mt-2.5 flex items-center gap-1.5 rounded-lg bg-amber-100/80 dark:bg-amber-900/30 px-2.5 py-1.5 text-[11px] text-amber-700 dark:text-amber-300">
-              <AlertTriangle className="size-3 shrink-0" />
+            <div className={`mt-2.5 flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11px] ${statusColors.warning.bg} ${statusColors.warning.text}`}>
+              <AlertTriangle className={`size-3 shrink-0 ${iconColors.warning}`} />
               {penaltyReason}
             </div>
           )}
@@ -217,7 +218,7 @@ export default function FallbackChainPage() {
       ) : (
         <div className="flex flex-col items-center gap-0 py-4">
           {/* Entry point label */}
-          <div className="mb-2 rounded-full bg-primary/10 px-3 py-1 text-[11px] font-medium text-primary">
+          <div className={`mb-2 rounded-full border px-3 py-1 text-[11px] font-medium ${badgeColors.success}`}>
             Request enters here
           </div>
 
@@ -242,15 +243,15 @@ export default function FallbackChainPage() {
               Each model is tried in order. On a <code className="rounded bg-muted px-1 py-0.5 text-[10px]">429</code> (rate limit) or server error, the request moves to the next model.
             </li>
             <li className="flex items-start gap-2">
-              <AlertTriangle className="mt-0.5 size-3 text-amber-500 shrink-0" />
-              <span>Amber borders indicate models with active rate-limit penalties — they are temporarily deprioritized by the routing strategy.</span>
+              <AlertTriangle className={`mt-0.5 size-3 shrink-0 ${iconColors.warning}`} />
+              <span>Warning borders indicate models with active rate-limit penalties — they are temporarily deprioritized by the routing strategy.</span>
             </li>
             <li className="flex items-start gap-2">
-              <SkipForward className="mt-0.5 size-3 text-muted-foreground shrink-0" />
+              <SkipForward className={`mt-0.5 size-3 shrink-0 ${iconColors.muted}`} />
               <span>Dashed borders with "skipped" labels are disabled models — they are excluded from the chain until re-enabled.</span>
             </li>
             <li className="flex items-start gap-2">
-              <Zap className="mt-0.5 size-3 text-primary shrink-0" />
+              <Zap className={`mt-0.5 size-3 shrink-0 ${iconColors.primary}`} />
               <span>
                 Current strategy: <strong>{strategy}</strong>.
                 {strategy !== 'priority' && ' Models are dynamically reordered by score at request time.'}

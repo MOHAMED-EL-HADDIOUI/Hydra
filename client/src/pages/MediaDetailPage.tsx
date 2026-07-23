@@ -9,6 +9,7 @@ import { ModelsTabs } from '@/components/models-tabs'
 import { Switch } from '@/components/ui/switch'
 import { apiBaseUrl, ApiUsageBlock } from '@/components/api-usage'
 import type { MediaModel } from '@/components/media-models'
+import { badgeColors } from '@/lib/colors'
 
 // One generative-media model's page: every provider that serves this logical
 // model (failover routes across them), plus a ready-to-run snippet. Mirrors the
@@ -90,7 +91,7 @@ export default function MediaDetailPage({ modality }: { modality: 'image' | 'aud
                     <span className="w-28 shrink-0 text-muted-foreground">{m.platform}</span>
                     <code className="min-w-0 flex-1 truncate font-mono text-[11px]">{m.modelId}</code>
                     {m.keyCount === 0 && (
-                      <span className="text-[10px] rounded-full px-1.5 py-0.5 bg-amber-600/15 text-amber-700 dark:bg-amber-400/15 dark:text-amber-400">{t('models.noKey')}</span>
+                      <span className={`text-[10px] rounded-full border px-1.5 py-0.5 ${badgeColors.warning}`}>{t('models.noKey')}</span>
                     )}
                     <CopyButton text={m.modelId} label={t('models.copyModelName')} />
                     <Switch checked={m.enabled} onCheckedChange={(c) => toggle.mutate({ mediaId: m.id, enabled: c })} />

@@ -40,8 +40,8 @@ describe('loadConfig', () => {
   });
 
   it('reads HYDRA_DB_PATH from env', () => {
-    process.env.HYDRA_DB_PATH = '/data/freeapi.db';
-    expect(loadConfig().dbPath).toBe('/data/freeapi.db');
+    process.env.HYDRA_DB_PATH = '/data/hydra.db';
+    expect(loadConfig().dbPath).toBe('/data/hydra.db');
   });
 
   it('parses PROXY_RATE_LIMIT_RPM as a number', () => {
@@ -66,3 +66,4 @@ describe('loadConfig', () => {
     expect(loadConfig().nodeEnv).toBe('production');
   });
 });
+

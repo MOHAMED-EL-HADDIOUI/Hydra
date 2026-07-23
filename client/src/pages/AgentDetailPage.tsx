@@ -107,7 +107,7 @@ function SettingsPanel({ agent }: { agent: Agent }) {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-2">
             <Label>{t('agents.platform')}</Label>
-            <Select value={platform} onValueChange={setPlatform}>
+            <Select value={platform} onValueChange={(v) => setPlatform(v ?? '')}>
               <SelectTrigger className="rounded-xl">
                 <SelectValue placeholder={t('agents.autoPlatform')} />
               </SelectTrigger>

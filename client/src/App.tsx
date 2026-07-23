@@ -17,6 +17,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { AuthGate } from '@/components/auth-gate'
+import { Background3D } from '@/components/background-3d'
 import { CommandPalette, openCommandPalette } from '@/components/command-palette'
 import { Footer } from '@/components/footer'
 import { ErrorBoundary } from '@/components/error-boundary'
@@ -24,6 +25,7 @@ import { Toaster } from '@/components/toaster'
 import { I18nProvider, useI18n, SUPPORTED_LOCALES, type Locale } from '@/i18n'
 import { logout } from '@/lib/api'
 import { toast } from '@/lib/toast'
+import { cn } from '@/lib/utils'
 import KeysPage from '@/pages/KeysPage'
 import PlaygroundPage from '@/pages/PlaygroundPage'
 import FallbackPage from '@/pages/FallbackPage'
@@ -123,9 +125,13 @@ function useDarkMode() {
 
 function Brand() {
   return (
-    <Link to="/" className="flex items-center gap-2 transition-opacity hover:opacity-70">
-      <img src="/favicon.svg" alt="" className="size-5" />
-      <span className="font-semibold tracking-tight text-sm">Hydra</span>
+    <Link to="/" className="flex items-center gap-2.5 group transition-all">
+      <div className="relative flex items-center justify-center p-1 rounded-xl bg-primary/10 border border-primary/20 group-hover:scale-105 group-hover:border-primary/50 transition-all duration-300 shadow-md shadow-primary/10">
+        <img src="/favicon.svg" alt="Hydra Logo" className="size-6 drop-shadow" />
+      </div>
+      <span className="font-bold tracking-tight text-base bg-gradient-to-r from-foreground via-foreground to-primary bg-clip-text text-transparent group-hover:opacity-90 transition-opacity">
+        Hydra
+      </span>
     </Link>
   )
 }
@@ -181,11 +187,18 @@ function Navbar() {
     <header
       // In the desktop shell the body backdrop is already translucent glass;
       // a lighter wash keeps the title bar from looking more solid than the page.
-      className={`sticky top-0 z-40 border-b backdrop-blur ${isDesktopApp ? 'bg-background/45' : 'bg-background/80'}`}
+      className={cn(
+        'sticky top-0 z-40 border-b backdrop-blur-xl transition-all',
+        isDesktopApp ? 'bg-background/30 border-border/30' : 'bg-background/70 border-border/50',
+        'shadow-sm'
+      )}
       style={isDesktopApp ? ({ WebkitAppRegion: 'drag' } as React.CSSProperties) : undefined}
     >
       <div
-        className={`mx-auto flex max-w-6xl items-center px-4 sm:px-6 ${isDesktopApp ? 'pl-20 sm:pl-20' : ''}`}
+        className={cn(
+          'mx-auto flex max-w-6xl items-center px-4 sm:px-6',
+          isDesktopApp ? 'pl-20 sm:pl-20' : ''
+        )}
         style={isDesktopApp ? { minHeight: 52 } : undefined}
       >
         <Brand />
@@ -202,13 +215,17 @@ function Navbar() {
                 <DropdownMenu>
                   <DropdownMenuTrigger
                     aria-label={t('nav.modelsMenu')}
-                    className="rounded-md p-1 text-muted-foreground transition-colors hover:text-foreground"
+                    className="rounded-md p-1 text-muted-foreground transition-all hover:text-foreground hover:bg-primary/5"
                   >
                     <ChevronDown className="size-3.5" />
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent align="start" className="w-44">
+                  <DropdownMenuContent align="start" className="w-44 backdrop-blur-xl bg-background/95 border-border/50">
                     {modelItems.map((m) => (
-                      <DropdownMenuItem key={m.to} onClick={() => navigate(m.to)}>
+                      <DropdownMenuItem 
+                        key={m.to} 
+                        onClick={() => navigate(m.to)}
+                        className="cursor-pointer transition-colors hover:bg-primary/10"
+                      >
                         {t(m.labelKey)}
                       </DropdownMenuItem>
                     ))}
@@ -230,28 +247,44 @@ function Navbar() {
             type="button"
             onClick={openCommandPalette}
             aria-label={t('palette.title')}
-            className={buttonVariants({ variant: 'ghost', size: 'sm' })}
+            className={cn(
+              buttonVariants({ variant: 'ghost', size: 'sm' }),
+              'transition-all hover:bg-primary/10'
+            )}
           >
             <Search className="size-3.5" />
-            <kbd className="text-[10px] text-muted-foreground">{isMac ? '⌘K' : 'Ctrl K'}</kbd>
+            <kbd className="text-[10px] text-muted-foreground ml-2 px-1.5 py-0.5 rounded bg-muted">
+              {isMac ? '⌘K' : 'Ctrl K'}
+            </kbd>
           </button>
           <DropdownMenu>
             <DropdownMenuTrigger
-              className={buttonVariants({ variant: 'ghost', size: 'icon' })}
+              className={cn(
+                buttonVariants({ variant: 'ghost', size: 'icon' }),
+                'transition-all hover:bg-primary/10'
+              )}
               aria-label={t('nav.openMenu')}
             >
               <MoreHorizontal />
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-48">
-              <DropdownMenuItem onClick={toggle} className="justify-between">
+            <DropdownMenuContent align="end" className="w-48 backdrop-blur-xl bg-background/95 border-border/50">
+              <DropdownMenuItem 
+                onClick={toggle} 
+                className="justify-between cursor-pointer transition-colors hover:bg-primary/10"
+              >
                 <span>{t('nav.theme')}</span>
-                {dark ? <Sun /> : <Moon />}
+                {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
               </DropdownMenuItem>
               <LanguageSubMenu />
               {!isDesktopApp && (
                 <>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem onClick={() => logout()}>{t('nav.signOut')}</DropdownMenuItem>
+                  <DropdownMenuItem 
+                    onClick={() => logout()}
+                    className="cursor-pointer transition-colors hover:bg-red-500/10 text-red-600 dark:text-red-400"
+                  >
+                    {t('nav.signOut')}
+                  </DropdownMenuItem>
                 </>
               )}
             </DropdownMenuContent>
@@ -260,24 +293,34 @@ function Navbar() {
         <div className="ml-auto md:hidden">
           <DropdownMenu>
             <DropdownMenuTrigger
-              className={buttonVariants({ variant: 'ghost', size: 'icon' })}
+              className={cn(
+                buttonVariants({ variant: 'ghost', size: 'icon' }),
+                'transition-all hover:bg-primary/10'
+              )}
               aria-label={t('nav.openMenu')}
             >
               <Menu />
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-52">
+            <DropdownMenuContent align="end" className="w-52 backdrop-blur-xl bg-background/95 border-border/50">
               <DropdownMenuGroup>
                 {navItems.map((item) =>
                   item.to === '/models' ? (
                     <DropdownMenuSub key={item.to}>
                       <DropdownMenuSubTrigger
-                        className={location.pathname.startsWith('/models') ? 'bg-accent text-accent-foreground font-medium' : undefined}
+                        className={cn(
+                          location.pathname.startsWith('/models') && 'bg-primary/10 text-primary font-medium',
+                          'cursor-pointer'
+                        )}
                       >
                         {t(item.labelKey)}
                       </DropdownMenuSubTrigger>
-                      <DropdownMenuSubContent>
+                      <DropdownMenuSubContent className="backdrop-blur-xl bg-background/95 border-border/50">
                         {modelItems.map((m) => (
-                          <DropdownMenuItem key={m.to} onClick={() => navigate(m.to)}>
+                          <DropdownMenuItem 
+                            key={m.to} 
+                            onClick={() => navigate(m.to)}
+                            className="cursor-pointer transition-colors hover:bg-primary/10"
+                          >
                             {t(m.labelKey)}
                           </DropdownMenuItem>
                         ))}
@@ -287,7 +330,10 @@ function Navbar() {
                     <DropdownMenuItem
                       key={item.to}
                       onClick={() => navigate(item.to)}
-                      className={isActiveRoute(item.to) ? 'bg-accent text-accent-foreground font-medium' : undefined}
+                      className={cn(
+                        isActiveRoute(item.to) && 'bg-primary/10 text-primary font-medium',
+                        'cursor-pointer transition-colors hover:bg-primary/10'
+                      )}
                     >
                       {t(item.labelKey)}
                     </DropdownMenuItem>
@@ -296,13 +342,21 @@ function Navbar() {
               </DropdownMenuGroup>
               <DropdownMenuSeparator />
               <DropdownMenuGroup>
-                <DropdownMenuItem onClick={toggle} className="justify-between">
+                <DropdownMenuItem 
+                  onClick={toggle} 
+                  className="justify-between cursor-pointer transition-colors hover:bg-primary/10"
+                >
                   <span>{t('nav.theme')}</span>
-                  {dark ? <Sun /> : <Moon />}
+                  {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
                 </DropdownMenuItem>
                 <LanguageSubMenu />
                 {!isDesktopApp && (
-                  <DropdownMenuItem onClick={() => logout()}>{t('nav.signOut')}</DropdownMenuItem>
+                  <DropdownMenuItem 
+                    onClick={() => logout()}
+                    className="cursor-pointer transition-colors hover:bg-red-500/10 text-red-600 dark:text-red-400"
+                  >
+                    {t('nav.signOut')}
+                  </DropdownMenuItem>
                 )}
               </DropdownMenuGroup>
             </DropdownMenuContent>
@@ -319,48 +373,83 @@ function PageBoundary({ children }: { children: ReactNode }) {
   return <ErrorBoundary key={location.pathname}>{children}</ErrorBoundary>
 }
 
+// Dynamic background variant based on route - must be inside Router
+function DynamicBackground() {
+  const location = useLocation()
+  
+  let variant: 'constellation' | 'particles' | 'waves' | 'grid' | 'gradient-mesh' | 'quantum-nebula' = 'quantum-nebula'
+  
+  if (location.pathname === '/home' || location.pathname === '/') {
+    variant = 'quantum-nebula'
+  } else if (location.pathname.startsWith('/playground')) {
+    variant = 'particles'
+  } else if (location.pathname.startsWith('/analytics')) {
+    variant = 'waves'
+  } else if (location.pathname.startsWith('/models') || location.pathname.startsWith('/fallback')) {
+    variant = 'grid'
+  } else if (location.pathname.startsWith('/agents')) {
+    variant = 'constellation'
+  } else if (location.pathname.startsWith('/keys')) {
+    variant = 'grid'
+  }
+  
+  return (
+    <Background3D 
+      variant={variant}
+      intensity="high"
+    />
+  )
+}
+
+function AppContent() {
+  return (
+    <div className={`min-h-screen flex flex-col relative z-0 ${isDesktopApp ? 'desktop-backdrop' : 'bg-background/80'}`}>
+      <DynamicBackground />
+      <Navbar />
+      <main className="relative z-10 flex-1 max-w-7xl mx-auto px-4 sm:px-6 py-8 w-full">
+        <PageBoundary>
+          <Routes>
+            <Route path="/" element={<Navigate to="/home" replace />} />
+            <Route path="/home" element={<HomePage />} />
+            <Route path="/models" element={<Navigate to="/models/chat" replace />} />
+            <Route path="/models/chat" element={<FallbackPage />} />
+            <Route path="/models/chat/:id" element={<ModelDetailPage />} />
+            <Route path="/models/fusion" element={<FusionPage />} />
+            <Route path="/models/embeddings" element={<EmbeddingsPage />} />
+            <Route path="/models/embeddings/:id" element={<EmbeddingDetailPage />} />
+            <Route path="/models/image" element={<ImagePage />} />
+            <Route path="/models/image/:id" element={<MediaDetailPage modality="image" />} />
+            <Route path="/models/audio" element={<AudioPage />} />
+            <Route path="/models/audio/:id" element={<MediaDetailPage modality="audio" />} />
+            <Route path="/playground" element={<PlaygroundPage />} />
+            <Route path="/agents" element={<AgentsPage />} />
+            <Route path="/agents/:id" element={<AgentDetailPage />} />
+            <Route path="/keys" element={<KeysPage />} />
+            <Route path="/fallback" element={<Navigate to="/models/chat" replace />} />
+            <Route path="/fallback-chain" element={<FallbackChainPage />} />
+            <Route path="/analytics" element={<AnalyticsPage />} />
+            <Route path="/test" element={<Navigate to="/playground" replace />} />
+            <Route path="/health" element={<Navigate to="/keys" replace />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </PageBoundary>
+      </main>
+      <Footer />
+      <CommandPalette />
+      <Toaster />
+    </div>
+  )
+}
+
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <I18nProvider>
-      <BrowserRouter basename={import.meta.env.BASE_URL}>
-        <AuthGate>
-          <div className={`min-h-screen flex flex-col ${isDesktopApp ? 'desktop-backdrop' : 'bg-background'}`}>
-            <Navbar />
-            <main className="flex-1 max-w-6xl mx-auto px-6 py-8 w-full">
-              <PageBoundary>
-              <Routes>
-                <Route path="/" element={<Navigate to="/home" replace />} />
-                <Route path="/home" element={<HomePage />} />
-                <Route path="/models" element={<Navigate to="/models/chat" replace />} />
-                <Route path="/models/chat" element={<FallbackPage />} />
-                <Route path="/models/chat/:id" element={<ModelDetailPage />} />
-                <Route path="/models/fusion" element={<FusionPage />} />
-                <Route path="/models/embeddings" element={<EmbeddingsPage />} />
-                <Route path="/models/embeddings/:id" element={<EmbeddingDetailPage />} />
-                <Route path="/models/image" element={<ImagePage />} />
-                <Route path="/models/image/:id" element={<MediaDetailPage modality="image" />} />
-                <Route path="/models/audio" element={<AudioPage />} />
-                <Route path="/models/audio/:id" element={<MediaDetailPage modality="audio" />} />
-                <Route path="/playground" element={<PlaygroundPage />} />
-                <Route path="/agents" element={<AgentsPage />} />
-                <Route path="/agents/:id" element={<AgentDetailPage />} />
-                <Route path="/keys" element={<KeysPage />} />
-                <Route path="/fallback" element={<Navigate to="/models/chat" replace />} />
-                <Route path="/fallback-chain" element={<FallbackChainPage />} />
-                <Route path="/analytics" element={<AnalyticsPage />} />
-                <Route path="/test" element={<Navigate to="/playground" replace />} />
-                <Route path="/health" element={<Navigate to="/keys" replace />} />
-                <Route path="*" element={<NotFoundPage />} />
-              </Routes>
-              </PageBoundary>
-            </main>
-            <Footer />
-            <Toaster />
-            <CommandPalette />
-          </div>
-        </AuthGate>
-      </BrowserRouter>
+        <BrowserRouter basename={import.meta.env.BASE_URL}>
+          <AuthGate>
+            <AppContent />
+          </AuthGate>
+        </BrowserRouter>
       </I18nProvider>
     </QueryClientProvider>
   )

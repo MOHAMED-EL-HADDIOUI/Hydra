@@ -15,6 +15,7 @@ import {
   type ModelGroupRow,
   type Row,
 } from '@/lib/routing'
+import { badgeColors } from '@/lib/colors'
 
 // The unified model/provider table pieces, extracted from FallbackPage so the
 // Models page and the per-model detail page share one module.
@@ -98,7 +99,7 @@ export function RowContent({
           {row.supportsVision && (
             <span
               title={t('models.visionTitle')}
-              className="text-[10px] rounded-full px-1.5 py-0.5 bg-cyan-600/15 text-cyan-700 dark:bg-cyan-400/15 dark:text-cyan-400"
+              className={`text-[10px] rounded-full border px-1.5 py-0.5 ${badgeColors.info}`}
             >
               {t('models.vision')}
             </span>
@@ -106,7 +107,7 @@ export function RowContent({
           {row.supportsTools && (
             <span
               title={t('models.toolsTitle')}
-              className="text-[10px] rounded-full px-1.5 py-0.5 bg-violet-600/15 text-violet-700 dark:bg-violet-400/15 dark:text-violet-400"
+              className={`text-[10px] rounded-full border px-1.5 py-0.5 ${badgeColors.primary}`}
             >
               {t('models.tools')}
             </span>
@@ -201,10 +202,10 @@ export function GroupHeaderCells({ group, rank, dragHandle, onToggleGroup }: {
               </span>
             )}
             {vision && (
-              <span title={t('models.visionTitle')} className="text-[10px] rounded-full px-1.5 py-0.5 bg-cyan-600/15 text-cyan-700 dark:bg-cyan-400/15 dark:text-cyan-400">{t('models.vision')}</span>
+              <span title={t('models.visionTitle')} className={`text-[10px] rounded-full border px-1.5 py-0.5 ${badgeColors.info}`}>{t('models.vision')}</span>
             )}
             {tools && (
-              <span title={t('models.toolsTitle')} className="text-[10px] rounded-full px-1.5 py-0.5 bg-violet-600/15 text-violet-700 dark:bg-violet-400/15 dark:text-violet-400">{t('models.tools')}</span>
+              <span title={t('models.toolsTitle')} className={`text-[10px] rounded-full border px-1.5 py-0.5 ${badgeColors.primary}`}>{t('models.tools')}</span>
             )}
           </Link>
           {/* Quick-copy the unified model id (#343). Stop propagation so it neither

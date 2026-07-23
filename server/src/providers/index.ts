@@ -199,7 +199,7 @@ register(new OpenAICompatProvider({
 // underneath, so watch for reversion to paid. ~30 concurrent requests succeed
 // before 429s (no documented RPM/RPD). Free key from platform.agnes-ai.com,
 // no card. Catalog rows live in the catalog (premium → age into free); not
-// shipped as freeapi model migrations.
+// shipped as hydra model migrations.
 // agnes-2.0-flash reasons before answering (live-probed 20s TTFB on a
 // one-word completion, 2026-07-11), so the default 15s timeout aborted it;
 // 60s matches the other reasoning-hosting platforms.
@@ -221,7 +221,7 @@ register(new OpenAICompatProvider({
 // reka-flash-3 (text reasoning) and reka-edge-2603 (natively multimodal —
 // accepts image/video input). Balance is dashboard-only (no credits API).
 // Catalog rows live in the catalog (premium → age into free); they are NOT
-// shipped as freeapi model migrations.
+// shipped as hydra model migrations.
 register(new OpenAICompatProvider({
   platform: 'reka',
   name: 'Reka',
@@ -401,3 +401,4 @@ export function getAllProviders(): BaseProvider[] {
 export function hasProvider(platform: Platform): boolean {
   return providers.has(platform);
 }
+

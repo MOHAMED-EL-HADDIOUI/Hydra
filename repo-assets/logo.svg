@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <!-- Indigo → Pink gradient -->
+    <linearGradient id="h1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366F1" />
+      <stop offset="50%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#EC4899" />
+    </linearGradient>
+    <!-- Blue → Cyan → Green gradient -->
+    <linearGradient id="h2" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="50%" stop-color="#06B6D4" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+    <!-- Amber → Red → Purple gradient -->
+    <linearGradient id="h3" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B" />
+      <stop offset="50%" stop-color="#EF4444" />
+      <stop offset="100%" stop-color="#8B5CF6" />
+    </linearGradient>
+    <!-- Radial glow for the core -->
+    <radialGradient id="core-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+      <stop offset="40%" stop-color="#A78BFA" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0" />
+    </radialGradient>
+    <!-- Outer glow filter -->
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <!-- Soft ambient glow for core -->
+    <filter id="core-filter" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Dark background with subtle gradient -->
+  <rect width="128" height="128" rx="28" fill="#0B1120" />
+  <rect width="128" height="128" rx="28" fill="url(#h1)" opacity="0.06" />
+  <!-- Subtle border glow -->
+  <rect x="1.5" y="1.5" width="125" height="125" rx="26.5" fill="none" stroke="url(#h1)" stroke-width="1.5" stroke-opacity="0.25" />
+
+  <!-- Three Hydra energy trails -->
+  <g filter="url(#glow)">
+    <!-- Center head trail (indigo-pink) -->
+    <path d="M 64 20 C 64 20 60 42 62 56 C 63 64 64 68 64 74 C 64 86 50 96 38 100" 
+          stroke="url(#h1)" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.9" />
+    <!-- Left head trail (blue-cyan-green) -->
+    <path d="M 30 32 C 38 42 52 56 60 68 C 64 74 64 78 64 74 C 66 86 78 96 90 100" 
+          stroke="url(#h2)" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.9" />
+    <!-- Right head trail (amber-red-purple) -->
+    <path d="M 98 32 C 90 42 76 56 68 68 C 64 74 64 74 64 74" 
+          stroke="url(#h3)" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.9" />
+  </g>
+
+  <!-- Head orbs with inner glow -->
+  <!-- Top center -->
+  <circle cx="64" cy="20" r="9" fill="#8B5CF6" opacity="0.85" />
+  <circle cx="64" cy="20" r="5" fill="#C4B5FD" />
+  <circle cx="64" cy="20" r="2.5" fill="#FFFFFF" />
+
+  <!-- Top left -->
+  <circle cx="30" cy="32" r="8" fill="#06B6D4" opacity="0.85" />
+  <circle cx="30" cy="32" r="4.5" fill="#67E8F9" />
+  <circle cx="30" cy="32" r="2" fill="#FFFFFF" />
+
+  <!-- Top right -->
+  <circle cx="98" cy="32" r="8" fill="#EC4899" opacity="0.85" />
+  <circle cx="98" cy="32" r="4.5" fill="#F9A8D4" />
+  <circle cx="98" cy="32" r="2" fill="#FFFFFF" />
+
+  <!-- Bottom left tail -->
+  <circle cx="38" cy="100" r="6" fill="#10B981" opacity="0.7" />
+  <circle cx="38" cy="100" r="3" fill="#6EE7B7" />
+  <circle cx="38" cy="100" r="1.5" fill="#FFFFFF" />
+
+  <!-- Bottom right tail -->
+  <circle cx="90" cy="100" r="6" fill="#3B82F6" opacity="0.7" />
+  <circle cx="90" cy="100" r="3" fill="#93C5FD" />
+  <circle cx="90" cy="100" r="1.5" fill="#FFFFFF" />
+
+  <!-- Central nexus core -->
+  <g filter="url(#core-filter)">
+    <circle cx="64" cy="74" r="14" fill="url(#core-glow)" opacity="0.5" />
+  </g>
+  <circle cx="64" cy="74" r="11" fill="#6366F1" opacity="0.9" />
+  <circle cx="64" cy="74" r="7" fill="#A78BFA" opacity="0.8" />
+  <circle cx="64" cy="74" r="4" fill="#FFFFFF" />
+</svg>

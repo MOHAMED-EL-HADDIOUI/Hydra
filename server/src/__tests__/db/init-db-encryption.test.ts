@@ -30,7 +30,7 @@ describe('initDb encryption bootstrapping', () => {
   });
 
   it('loads the encryption key on dev boot when migrations are already applied', async () => {
-    const dbPath = path.join(tempDir!, 'freeapi.db');
+    const dbPath = path.join(tempDir!, 'hydra.db');
 
     process.env.NODE_ENV = 'test';
     vi.resetModules();
@@ -57,3 +57,4 @@ describe('initDb encryption bootstrapping', () => {
     secondDb.close();
   });
 });
+

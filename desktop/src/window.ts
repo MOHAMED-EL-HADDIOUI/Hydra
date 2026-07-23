@@ -46,7 +46,7 @@ export function openDashboard(port: number, token: string): void {
       contextIsolation: true,
       sandbox: false,
       nodeIntegration: false,
-      additionalArguments: [`--freeapi-token=${token}`],
+      additionalArguments: [`--hydra-token=${token}`],
     },
   });
 
@@ -55,3 +55,4 @@ export function openDashboard(port: number, token: string): void {
     dashboardWindow = null;
   });
 }
+

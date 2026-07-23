@@ -21,6 +21,7 @@ import {
   type RoutingData,
   type Row,
 } from '@/lib/routing'
+import { badgeColors } from '@/lib/colors'
 
 type ModelSettingsPatch = {
   displayName: string
@@ -139,8 +140,8 @@ export default function ModelDetailPage() {
             <div className="flex items-center gap-2 flex-wrap">
               <span className="text-[11px] rounded-full px-2 py-0.5 bg-muted text-muted-foreground">{t('models.providerCount', { count: members.length })}</span>
               {quota && <span title={quota.title} className="text-[11px] rounded-full px-2 py-0.5 bg-muted text-muted-foreground tabular-nums">{quota.text}</span>}
-              {vision && <span title={t('models.visionTitle')} className="text-[11px] rounded-full px-2 py-0.5 bg-cyan-600/15 text-cyan-700 dark:bg-cyan-400/15 dark:text-cyan-400">{t('models.vision')}</span>}
-              {tools && <span title={t('models.toolsTitle')} className="text-[11px] rounded-full px-2 py-0.5 bg-violet-600/15 text-violet-700 dark:bg-violet-400/15 dark:text-violet-400">{t('models.tools')}</span>}
+              {vision && <span title={t('models.visionTitle')} className={`text-[11px] rounded-full border px-2 py-0.5 ${badgeColors.info}`}>{t('models.vision')}</span>}
+              {tools && <span title={t('models.toolsTitle')} className={`text-[11px] rounded-full border px-2 py-0.5 ${badgeColors.primary}`}>{t('models.tools')}</span>}
             </div>
 
             {/* Per-provider stats (same columns as the Models table) */}

@@ -28,8 +28,8 @@ describe('encrypted SQLite backup', () => {
   afterEach(() => restoreEnv());
 
   it('backs up and restores a SQLite file from a configured path', async () => {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'freeapi-db-backup-'));
-    const dbPath = path.join(dir, 'freeapi.db');
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hydra-db-backup-'));
+    const dbPath = path.join(dir, 'hydra.db');
     const backupPath = path.join(dir, 'backup.bin');
     process.env.ENCRYPTION_KEY = 'a'.repeat(64);
     process.env.HYDRA_DB_BACKUP_PATH = backupPath;
@@ -52,3 +52,4 @@ describe('encrypted SQLite backup', () => {
     restored.close();
   });
 });
+
