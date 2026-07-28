@@ -16,6 +16,15 @@
 
 <br />
 
+## 🎥 Video Demo
+
+[![Hydra Demo Video](https://img.youtube.com/vi/UczBKiueL_4/maxresdefault.jpg)](https://www.youtube.com/watch?v=UczBKiueL_4)
+
+**[▶ Watch on YouTube](https://www.youtube.com/watch?v=UczBKiueL_4)**
+
+<br />
+
+
 **[hydra.netlify.app](https://hydra.netlify.app/?utm_source=github&utm_medium=readme&utm_campaign=repository&utm_content=readme_top)** — Browse the full catalog: 235 model families, 339 free endpoints
 
 <br />
@@ -31,6 +40,7 @@
 Hydra is the missing layer between you and every free-tier LLM API. Point one endpoint at your codebase, and let the router figure out which provider has quota, which model is fastest, and where to fail over when one hits its limit. Zero vendor lock-in. Zero cost. Full OpenAI compatibility.
 
 ---
+
 
 ## Table of Contents
 
