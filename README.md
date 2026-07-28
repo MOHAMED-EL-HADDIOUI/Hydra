@@ -18,7 +18,7 @@
 
 ## 🎥 Video Demo
 
-[![Hydra Demo Video](https://img.youtube.com/vi/UczBKiueL_4/maxresdefault.jpg)](https://www.youtube.com/watch?v=UczBKiueL_4)
+[![Hydra Demo Video](assets/hydra-demo-last-frame.png)](https://www.youtube.com/watch?v=UczBKiueL_4)
 
 **[▶ Watch on YouTube](https://www.youtube.com/watch?v=UczBKiueL_4)**
 
@@ -158,9 +158,9 @@ npm run dev    # server :3001, dashboard :5173
 ## How It Works
 
 ```
-┌──────────────────┐   Bearer Hydra-…   ┌─────────────────────────┐
-│  OpenAI SDK /    │ ──────────────────────▶ │  Express proxy (:3001)  │
-│  curl / any      │ ◀────────────────────── │  /v1/chat/completions   │
+┌──────────────────┐   Bearer Hydra-…        ┌─────────────────────────┐
+│  OpenAI SDK /    │ ──────────────────────▶│  Express proxy (:3001)   │
+│  curl / any      │ ◀──────────────────────│  /v1/chat/completions    │
 │  OpenAI client   │      streamed tokens    └────────────┬────────────┘
 └──────────────────┘                                      │
                                                           ▼
