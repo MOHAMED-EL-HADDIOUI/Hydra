@@ -18,7 +18,7 @@
 
 ## 🎥 Video Demo
 
-[![Hydra Demo Video](assets/hydra-demo-last-frame.png)](https://www.youtube.com/watch?v=UczBKiueL_4)
+<img width="1363" height="948" alt="image" src="https://github.com/user-attachments/assets/7ef53f4e-d582-489e-b052-5a8e0f80a686" />
 
 **[▶ Watch on YouTube](https://www.youtube.com/watch?v=UczBKiueL_4)**
 
