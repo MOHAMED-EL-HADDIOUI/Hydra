@@ -1,6 +1,6 @@
 <div align="center">
 
-<img width="1024" height="1024" alt="appicon_1024" src="https://github.com/user-attachments/assets/de04baf3-8f78-4bdd-89ab-d8ce3655f8a3" />
+<img width="150" height="150" alt="appicon_1024" src="https://github.com/user-attachments/assets/de04baf3-8f78-4bdd-89ab-d8ce3655f8a3" />
 
 
 # Hydra
