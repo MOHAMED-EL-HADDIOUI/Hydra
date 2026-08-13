@@ -1,6 +1,7 @@
 <div align="center">
 
-<img src="./repo-assets/logo.svg" alt="Hydra Logo" width="120" height="120" />
+<img width="1024" height="1024" alt="appicon_1024" src="https://github.com/user-attachments/assets/de04baf3-8f78-4bdd-89ab-d8ce3655f8a3" />
+
 
 # Hydra
 
