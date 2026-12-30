@@ -63,7 +63,7 @@ describe('Provider error redaction', () => {
 
   it('redacts provider secrets from proxy responses and stored analytics', async () => {
     const origFetch = global.fetch;
-    const leakedKey = 'gsk_live_should_not_escape_123456789';
+    const leakedKey = 'gsk_test_fixture_not_a_real_key';
     const leakedUrl = 'https://api.groq.com/openai/v1/chat/completions?api_key=sk-live-query-secret';
 
     vi.spyOn(global, 'fetch').mockImplementation(async (url, init) => {
