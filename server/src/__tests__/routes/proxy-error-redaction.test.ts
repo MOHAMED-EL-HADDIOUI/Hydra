@@ -51,7 +51,7 @@ describe('Provider error redaction', () => {
 
     const addKey = await request(app, 'POST', '/api/keys', {
       platform: 'groq',
-      key: 'gsk_proxy_redaction_test_key',
+      key: 'gsk_test_fixture_not_a_real_key',
       label: 'proxy-redaction',
     });
     expect(addKey.status).toBe(201);
