@@ -9,7 +9,9 @@ server/data/
 # ENCRYPTION_KEY is unset outside production). Never commit it.
 .encryption-key
 .env
-.env.local
+.env.*
+!.env.example
+!.env.*.example
 .DS_Store
 AGENTS.md
 CLAUDE.md
